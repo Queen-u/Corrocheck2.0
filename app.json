@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "CorroCheck",
+    "slug": "corrocheck",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android", "web"],
+    "plugins": ["expo-font"],
+    "updates": {
+      "enabled": false
+    }
+  }
+}
