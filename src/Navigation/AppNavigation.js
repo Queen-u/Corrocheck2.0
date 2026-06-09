@@ -13,6 +13,7 @@ import HistoryDetailsScreen from "../Screens/History/HistoryDetailsScreen";
 import HistoryScreen from "../Screens/History/HistoryScreen";
 import HomeScreen from "../Screens/Home/HomeScreen";
 import ProfileScreen from "../Screens/Profile/ProfileScreen";
+import CaptureScreen from "../Screens/Upload/CaptureScreen";
 import ResultScreen from "../Screens/Upload/ResultScreen";
 import UploadScreen from "../Screens/Upload/SubmissionScreen";
 import { AuthProvider } from "../context/AuthContext";
@@ -79,6 +80,7 @@ function RootNavigator() {
       <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
       <Stack.Screen name="MainTabs" component={MainTabs} />
       <Stack.Screen name="Results" component={ResultScreen} />
+      <Stack.Screen name="Capture" component={CaptureScreen} />
       <Stack.Screen name="HistoryDetails" component={HistoryDetailsScreen} />
     </Stack.Navigator>
   );

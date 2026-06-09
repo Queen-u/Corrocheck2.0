@@ -1,11 +1,11 @@
 import { Image, ImageBackground, Pressable, StyleSheet, TextInput, View } from "react-native";
 
 export const authAssets = {
-  forgotPassword: require("../../docs/designs/UI designs/Forgot password screen.png"),
-  login: require("../../docs/designs/UI designs/Login screen.png"),
-  resetSuccess: require("../../docs/designs/UI designs/reset link success.png"),
-  signUp: require("../../docs/designs/UI designs/Sign Up screen.png"),
-  splash: require("../../docs/designs/UI designs/Splash Screen.png"),
+  forgotPassword: require("../../../docs/designs/screens/Login screen.png"),
+  login: require("../../../docs/designs/screens/Login screen.png"),
+  resetSuccess: require("../../../docs/designs/screens/Splash Screen.png"),
+  signUp: require("../../../docs/designs/screens/Sign Up screen.png"),
+  splash: require("../../../docs/designs/screens/Splash Screen.png"),
 };
 
 export function ScreenshotScreen({ children, source }) {

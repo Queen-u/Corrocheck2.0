@@ -16,19 +16,22 @@ import {
 import * as ImagePicker from "expo-image-picker";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuth } from "../../context/AuthContext";
-import {
-  saveInspection,
-  uploadInspectionPhoto,
-} from "../../services/inspectionService";
+import { saveInspection } from "../../services/inspectionService";
 import { predictCorrosionType } from "../../services/modelService";
 
-export default function SubmissionScreen({ navigation }) {
+export default function SubmissionScreen({ navigation, route }) {
   const { user } = useAuth();
   const [photoUri, setPhotoUri] = useState(null);
   const [manualLocation, setManualLocation] = useState("");
   const [notes, setNotes] = useState("");
   const [showAnalyzing, setShowAnalyzing] = useState(false);
   const [uploading, setUploading] = useState(false);
+
+  React.useEffect(() => {
+    if (route.params?.photoUri) {
+      setPhotoUri(route.params.photoUri);
+    }
+  }, [route.params?.photoUri]);
 
   const pickPhoto = async () => {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -62,57 +65,24 @@ export default function SubmissionScreen({ navigation }) {
       setUploading(true);
       setShowAnalyzing(true);
 
-      const imageUrl = await uploadInspectionPhoto({ uid: user.uid, photoUri });
-      const prediction = await predictCorrosionType({ imageUrl });
+      const prediction = await predictCorrosionType({ photoUri });
 
-      const corrosionType =
-        prediction.corrosionType ||
-        prediction.type ||
-        prediction.label ||
-        prediction.prediction ||
-        "Unknown";
-
-      const confidence =
-        Number(
-          prediction.confidence ??
-            prediction.confidenceScore ??
-            prediction.score ??
-            prediction.probability ??
-            0
-        ) > 1
-          ? Math.round(
-              Number(
-                prediction.confidence ??
-                  prediction.confidenceScore ??
-                  prediction.score ??
-                  prediction.probability ??
-                  0
-              )
-            )
-          : Math.round(
-              Number(
-                prediction.confidence ??
-                  prediction.confidenceScore ??
-                  prediction.score ??
-                  prediction.probability ??
-                  0
-              ) * 100
-            );
+      const corrosionType = prediction.corrosionType || "Unknown";
+      const confidence = prediction.confidence ?? null;
 
       const saved = await saveInspection({
         uid: user.uid,
         corrosionType,
-        confidence: Number.isFinite(confidence) && confidence > 0 ? confidence : null,
+        confidence,
         location: manualLocation,
         notes,
-        imageUrl,
         modelSource: prediction.modelSource || "backend-model",
       });
 
       setShowAnalyzing(false);
       navigation.replace("Results", {
         ...saved,
-        imageUrl,
+        imageUri: photoUri,
         location: manualLocation,
         notes,
       });
@@ -138,11 +108,27 @@ export default function SubmissionScreen({ navigation }) {
             <Image source={{ uri: photoUri }} style={styles.photo} />
           ) : (
             <View style={styles.photoPlaceholder}>
-              <Ionicons name="camera-outline" size={42} color="#FFFFFF" />
-              <Text style={styles.photoText}>Tap to choose a photo</Text>
+              <Ionicons name="image-outline" size={42} color="#FFFFFF" />
+              <Text style={styles.photoText}>Tap to choose from gallery</Text>
             </View>
           )}
         </Pressable>
+
+        <View style={styles.photoActions}>
+          <Pressable
+            style={styles.cameraBtn}
+            onPress={() => navigation.navigate("Capture")}
+          >
+            <Ionicons name="camera-outline" size={18} color="#1A3050" />
+            <Text style={styles.cameraBtnText}>Take photo instead</Text>
+          </Pressable>
+          {photoUri && (
+            <Pressable style={styles.clearBtn} onPress={() => setPhotoUri(null)}>
+              <Ionicons name="close-circle-outline" size={18} color="#EF4444" />
+              <Text style={styles.clearBtnText}>Remove</Text>
+            </Pressable>
+          )}
+        </View>
 
         <View style={styles.helperCard}>
           <Ionicons name="hardware-chip-outline" size={18} color="#1A3050" />
@@ -213,6 +199,34 @@ const styles = StyleSheet.create({
   photoPlaceholder: { flex: 1, alignItems: "center", justifyContent: "center" },
   photoText: { color: "#FFFFFF", marginTop: 10, fontSize: 14, fontWeight: "700" },
   photo: { width: "100%", height: "100%" },
+  photoActions: {
+    flexDirection: "row",
+    gap: 10,
+    marginBottom: 14,
+  },
+  cameraBtn: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    backgroundColor: "#FFFFFF",
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: "#D8E3EE",
+    paddingVertical: 10,
+  },
+  cameraBtnText: { color: "#1A3050", fontSize: 13, fontWeight: "700" },
+  clearBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    backgroundColor: "#FEE2E2",
+    borderRadius: 14,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+  },
+  clearBtnText: { color: "#EF4444", fontSize: 13, fontWeight: "700" },
   helperCard: {
     flexDirection: "row",
     gap: 10,

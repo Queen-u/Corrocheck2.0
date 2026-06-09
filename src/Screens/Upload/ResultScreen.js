@@ -37,8 +37,8 @@ export default function ResultScreen({ navigation, route }) {
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.imageCard}>
-          {result.imageUrl ? (
-            <Image source={{ uri: result.imageUrl }} style={styles.image} />
+          {result.imageUri ? (
+            <Image source={{ uri: result.imageUri }} style={styles.image} />
           ) : (
             <View style={styles.imagePlaceholder}>
               <Ionicons name="image-outline" size={42} color="#9DB3C8" />

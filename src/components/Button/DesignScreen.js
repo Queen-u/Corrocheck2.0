@@ -1,17 +1,17 @@
 import { Image, ImageBackground, Pressable, StyleSheet, TextInput, View } from "react-native";
 
 export const designAssets = {
-  emptyHistory: require("../../docs/designs/UI designs/Empty History screen.png"),
-  error: require("../../docs/designs/UI designs/Error state.png"),
-  history: require("../../docs/designs/UI designs/History Screen.png"),
-  historyDetails: require("../../docs/designs/UI designs/History Details Screen.png"),
-  home: require("../../docs/designs/UI designs/Home Screen.png"),
-  loading: require("../../docs/designs/UI designs/Loading spinner.png"),
-  profile: require("../../docs/designs/UI designs/Profile screen.png"),
-  results: require("../../docs/designs/UI designs/Results Screen.png"),
-  selectType: require("../../docs/designs/UI designs/Select type dropdown.png"),
-  success: require("../../docs/designs/UI designs/Success alert.png"),
-  upload: require("../../docs/designs/UI designs/Upload Screen.png"),
+  emptyHistory: require("../../../docs/designs/screens/History Screen.png"),
+  error: require("../../../docs/designs/screens/Home Screen.png"),
+  history: require("../../../docs/designs/screens/History Screen.png"),
+  historyDetails: require("../../../docs/designs/screens/History Details Screen.png"),
+  home: require("../../../docs/designs/screens/Home Screen.png"),
+  loading: require("../../../docs/designs/screens/Splash Screen.png"),
+  profile: require("../../../docs/designs/screens/Profile screen.png"),
+  results: require("../../../docs/designs/screens/Results Screen.png"),
+  selectType: require("../../../docs/designs/screens/Upload Screen.png"),
+  success: require("../../../docs/designs/screens/Home Screen.png"),
+  upload: require("../../../docs/designs/screens/Upload Screen.png"),
 };
 
 export function ImageScreen({ children, source }) {

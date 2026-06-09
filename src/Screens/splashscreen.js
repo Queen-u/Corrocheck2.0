@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { View, ActivityIndicator } from "react-native";
-import { authAssets, ScreenshotScreen } from "../components/AuthLayout";
+import { authAssets, ScreenshotScreen } from "../components/Button/AuthLayout";
 import { useAuth } from "../context/AuthContext";
 
 export default function SplashScreen({ navigation }) {
